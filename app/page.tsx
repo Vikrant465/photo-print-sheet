@@ -110,7 +110,7 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 p-6 sm:p-10">
+    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 p-4 sm:p-10">
       <header>
         <h1 className="text-2xl font-semibold">Photo Print Sheet</h1>
         <p className="mt-1 text-sm text-neutral-600">
@@ -128,7 +128,7 @@ export default function Home() {
               type="file"
               accept="image/jpeg,image/png"
               onChange={handleFileChange}
-              className="block w-full text-sm file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-4 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-blue-700"
+              className="block w-full text-base file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white active:file:bg-blue-700 sm:text-sm sm:file:py-2"
             />
             {croppedImage && (
               <button
@@ -145,7 +145,7 @@ export default function Home() {
             <select
               value={sizeId}
               onChange={(e) => setSizeId(e.target.value)}
-              className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm"
+              className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
             >
               {SIZE_PRESETS.map((preset) => (
                 <option key={preset.id} value={preset.id}>
@@ -160,20 +160,22 @@ export default function Home() {
                   Width (mm)
                   <input
                     type="number"
+                    inputMode="decimal"
                     min={1}
                     value={customWidthMm}
                     onChange={(e) => setCustomWidthMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-1"
+                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
                   />
                 </label>
                 <label className="flex flex-1 flex-col text-xs text-neutral-600">
                   Height (mm)
                   <input
                     type="number"
+                    inputMode="decimal"
                     min={1}
                     value={customHeightMm}
                     onChange={(e) => setCustomHeightMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-1"
+                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
                   />
                 </label>
               </div>
@@ -188,7 +190,8 @@ export default function Home() {
               max={Math.max(maxCopies, 1)}
               value={effectiveCopies}
               onChange={(e) => setCopies(Number(e.target.value))}
-              className="w-full rounded-md border border-neutral-300 px-3 py-2 text-sm"
+              inputMode="numeric"
+              className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
             />
             <p className="mt-1 text-xs text-neutral-500">
               Max that fits on one A4 sheet at this size/margin/gap: <strong>{maxCopies}</strong>
@@ -202,28 +205,31 @@ export default function Home() {
                 Page margin (mm)
                 <input
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   value={marginMm}
                   onChange={(e) => setMarginMm(Number(e.target.value))}
-                  className="rounded-md border border-neutral-300 px-2 py-1"
+                  className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
                 />
               </label>
               <label className="flex flex-1 flex-col text-xs text-neutral-600">
                 Gap between photos (mm)
                 <input
                   type="number"
+                  inputMode="decimal"
                   min={0}
                   value={gapMm}
                   onChange={(e) => setGapMm(Number(e.target.value))}
-                  className="rounded-md border border-neutral-300 px-2 py-1"
+                  className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
                 />
               </label>
             </div>
-            <label className="mt-3 flex items-center gap-2 text-sm">
+            <label className="mt-3 flex items-center gap-2 py-1 text-sm">
               <input
                 type="checkbox"
                 checked={showCutGuides}
                 onChange={(e) => setShowCutGuides(e.target.checked)}
+                className="h-5 w-5"
               />
               Show cutting guide lines
             </label>
@@ -238,7 +244,7 @@ export default function Home() {
           <button
             onClick={handleDownload}
             disabled={!croppedImage || isGenerating}
-            className="rounded-md bg-green-600 px-4 py-3 text-sm font-medium text-white hover:bg-green-700 disabled:opacity-50"
+            className="w-full rounded-md bg-green-600 px-4 py-3 text-base font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50"
           >
             {isGenerating ? "Generating…" : "Generate & Download PDF"}
           </button>
