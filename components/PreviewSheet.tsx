@@ -3,9 +3,11 @@
 import { A4_WIDTH_MM, A4_HEIGHT_MM } from "@/lib/sizes";
 import { calculateGridLayout } from "@/lib/layout";
 
-// Fixed on-screen pixel width for the preview; height follows the A4 ratio.
-const PREVIEW_WIDTH_PX = 360;
-const SCALE = PREVIEW_WIDTH_PX / A4_WIDTH_MM;
+// Everything below is expressed as a PERCENTAGE of the container's own
+// width/height, not fixed pixels. That makes this fully responsive: the
+// outer div can be any width (set by its parent / Tailwind classes) and the
+// photos inside it scale and reposition automatically via CSS, with no
+// window-resize listeners or JS recalculation needed.
 
 export default function PreviewSheet({
   imageDataUrl,
@@ -36,11 +38,8 @@ export default function PreviewSheet({
 
   return (
     <div
-      className="relative border border-neutral-300 bg-white shadow-sm"
-      style={{
-        width: PREVIEW_WIDTH_PX,
-        height: A4_HEIGHT_MM * SCALE,
-      }}
+      className="relative mx-auto w-full max-w-[360px] border border-neutral-300 bg-white shadow-sm"
+      style={{ aspectRatio: `${A4_WIDTH_MM} / ${A4_HEIGHT_MM}` }}
     >
       {imageDataUrl &&
         positions.map((pos, i) => (
@@ -49,12 +48,16 @@ export default function PreviewSheet({
             key={i}
             src={imageDataUrl}
             alt=""
-            className={showCutGuides ? "absolute outline outline-1 outline-dashed outline-neutral-400" : "absolute"}
+            className={
+              showCutGuides
+                ? "absolute outline outline-1 outline-dashed outline-neutral-400"
+                : "absolute"
+            }
             style={{
-              left: pos.x * SCALE,
-              top: pos.y * SCALE,
-              width: itemWidthMm * SCALE,
-              height: itemHeightMm * SCALE,
+              left: `${(pos.x / A4_WIDTH_MM) * 100}%`,
+              top: `${(pos.y / A4_HEIGHT_MM) * 100}%`,
+              width: `${(itemWidthMm / A4_WIDTH_MM) * 100}%`,
+              height: `${(itemHeightMm / A4_HEIGHT_MM) * 100}%`,
               objectFit: "cover",
             }}
           />

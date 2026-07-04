@@ -49,8 +49,8 @@ export default function CropperModal({
         />
       </div>
 
-      <div className="flex items-center gap-4 bg-neutral-900 p-4">
-        <label className="flex flex-1 items-center gap-2 text-sm text-white">
+      <div className="flex flex-col gap-3 bg-neutral-900 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:gap-4">
+        <label className="flex flex-1 items-center gap-3 text-sm text-white">
           Zoom
           <input
             type="range"
@@ -59,23 +59,25 @@ export default function CropperModal({
             step={0.01}
             value={zoom}
             onChange={(e) => setZoom(Number(e.target.value))}
-            className="flex-1"
+            className="h-8 flex-1 touch-none"
           />
         </label>
 
-        <button
-          onClick={onCancel}
-          className="rounded-md border border-white/30 px-4 py-2 text-sm text-white hover:bg-white/10"
-        >
-          Cancel
-        </button>
-        <button
-          onClick={handleConfirm}
-          disabled={isProcessing}
-          className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50"
-        >
-          {isProcessing ? "Processing…" : "Confirm crop"}
-        </button>
+        <div className="flex gap-3">
+          <button
+            onClick={onCancel}
+            className="flex-1 rounded-md border border-white/30 px-4 py-3 text-sm text-white active:bg-white/10 sm:flex-none sm:py-2"
+          >
+            Cancel
+          </button>
+          <button
+            onClick={handleConfirm}
+            disabled={isProcessing}
+            className="flex-1 rounded-md bg-blue-600 px-4 py-3 text-sm font-medium text-white active:bg-blue-700 disabled:opacity-50 sm:flex-none sm:py-2"
+          >
+            {isProcessing ? "Processing…" : "Confirm crop"}
+          </button>
+        </div>
       </div>
     </div>
   );
