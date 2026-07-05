@@ -3,6 +3,8 @@
 import { useCallback, useState } from "react";
 import Cropper, { Area } from "react-easy-crop";
 import { getCroppedImage } from "@/lib/cropImage";
+import { useLanguage } from "@/context/LanguageContext";
+import { useTranslations } from "@/lib/translations";
 
 export default function CropperModal({
   imageSrc,
@@ -15,6 +17,9 @@ export default function CropperModal({
   onCancel: () => void;
   onConfirm: (result: { dataUrl: string; widthPx: number; heightPx: number }) => void;
 }) {
+  const { language } = useLanguage();
+  const t = useTranslations(language);
+
   const [crop, setCrop] = useState({ x: 0, y: 0 });
   const [zoom, setZoom] = useState(1);
   const [croppedAreaPixels, setCroppedAreaPixels] = useState<Area | null>(null);
@@ -51,7 +56,7 @@ export default function CropperModal({
 
       <div className="flex flex-col gap-3 bg-neutral-900 p-4 pb-[max(1rem,env(safe-area-inset-bottom))] sm:flex-row sm:items-center sm:gap-4">
         <label className="flex flex-1 items-center gap-3 text-sm text-white">
-          Zoom
+          {t.cropZoomLabel}
           <input
             type="range"
             min={1}
@@ -68,14 +73,14 @@ export default function CropperModal({
             onClick={onCancel}
             className="flex-1 rounded-md border border-white/30 px-4 py-3 text-sm text-white active:bg-white/10 sm:flex-none sm:py-2"
           >
-            Cancel
+            {t.cropCancel}
           </button>
           <button
             onClick={handleConfirm}
             disabled={isProcessing}
             className="flex-1 rounded-md bg-blue-600 px-4 py-3 text-sm font-medium text-white active:bg-blue-700 disabled:opacity-50 sm:flex-none sm:py-2"
           >
-            {isProcessing ? "Processing…" : "Confirm crop"}
+            {isProcessing ? t.cropProcessing : t.cropConfirm}
           </button>
         </div>
       </div>
