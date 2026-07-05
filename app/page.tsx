@@ -13,6 +13,7 @@ import {
 } from "@/lib/sizes";
 import { calculateGridLayout } from "@/lib/layout";
 import { generatePrintSheetPdf } from "@/lib/generatePdf";
+import { generatePrintSheetImage } from "@/lib/generateImage";
 
 export default function Home() {
   const [rawImageSrc, setRawImageSrc] = useState<string | null>(null);
@@ -85,25 +86,42 @@ export default function Home() {
     reader.readAsDataURL(file);
   }
 
-  function handleDownload() {
+  function triggerBrowserDownload(blob: Blob, filename: string) {
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  async function handleDownload(format: "pdf" | "jpeg") {
     if (!croppedImage) return;
     setIsGenerating(true);
     try {
-      const blob = generatePrintSheetPdf({
-        imageDataUrl: croppedImage.dataUrl,
-        itemWidthMm,
-        itemHeightMm,
-        marginMm,
-        gapMm,
-        copies: effectiveCopies,
-        showCutGuides,
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "print-sheet.pdf";
-      a.click();
-      URL.revokeObjectURL(url);
+      if (format === "pdf") {
+        const blob = generatePrintSheetPdf({
+          imageDataUrl: croppedImage.dataUrl,
+          itemWidthMm,
+          itemHeightMm,
+          marginMm,
+          gapMm,
+          copies: effectiveCopies,
+          showCutGuides,
+        });
+        triggerBrowserDownload(blob, "print-sheet.pdf");
+      } else {
+        const blob = await generatePrintSheetImage({
+          imageDataUrl: croppedImage.dataUrl,
+          itemWidthMm,
+          itemHeightMm,
+          marginMm,
+          gapMm,
+          copies: effectiveCopies,
+          showCutGuides,
+        });
+        triggerBrowserDownload(blob, "print-sheet.jpg");
+      }
     } finally {
       setIsGenerating(false);
     }
@@ -241,13 +259,25 @@ export default function Home() {
             </p>
           )}
 
-          <button
-            onClick={handleDownload}
-            disabled={!croppedImage || isGenerating}
-            className="w-full rounded-md bg-green-600 px-4 py-3 text-base font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50"
-          >
-            {isGenerating ? "Generating…" : "Generate & Download PDF"}
-          </button>
+          <div className="grid grid-cols-2 gap-3">
+            <button
+              onClick={() => handleDownload("pdf")}
+              disabled={!croppedImage || isGenerating}
+              className="w-full rounded-md bg-green-600 px-4 py-3 text-base font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50"
+            >
+              {isGenerating ? "Generating…" : "Download PDF"}
+            </button>
+            <button
+              onClick={() => handleDownload("jpeg")}
+              disabled={!croppedImage || isGenerating}
+              className="w-full rounded-md bg-blue-600 px-4 py-3 text-base font-medium text-white hover:bg-blue-700 active:bg-blue-700 disabled:opacity-50"
+            >
+              {isGenerating ? "Generating…" : "Download JPEG"}
+            </button>
+          </div>
+          <p className="text-xs text-neutral-500">
+            PDF is best for accurate print scaling. JPEG is handy for sharing or printing via a phone gallery/photo app.
+          </p>
           <p className="text-xs text-neutral-500">
             When printing the PDF, set your printer to <strong>100% scale / Actual size</strong> — not &quot;Fit to page&quot; — or the physical dimensions won&apos;t be accurate.
           </p>

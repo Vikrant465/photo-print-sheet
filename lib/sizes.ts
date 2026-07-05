@@ -17,8 +17,8 @@ export const TARGET_DPI = 300;
 export const MM_PER_INCH = 25.4;
 
 export const SIZE_PRESETS: SizePreset[] = [
-  { id: "passport-35x45", label: "Passport (35 × 45 mm)", widthMm: 35, heightMm: 45 },
-  { id: "us-passport-2x2", label: "US Passport (2 × 2 in)", widthMm: 50.8, heightMm: 50.8 },
+  { id: "standard-photo", label: "Standard-Photo (30 × 40 mm)", widthMm: 30, heightMm: 40 },
+  { id: "indian-passport-35x45", label: "Indian-Passport (35 × 45 mm)", widthMm: 35, heightMm: 45 },
   { id: "stamp-25x25", label: "Stamp size (25 × 25 mm)", widthMm: 25, heightMm: 25 },
   { id: "photo-4x6", label: "Photo 4 × 6 in", widthMm: 101.6, heightMm: 152.4 },
   { id: "photo-5x7", label: "Photo 5 × 7 in", widthMm: 127, heightMm: 177.8 },
