@@ -3,6 +3,7 @@
 // import { useMemo, useRef, useState } from "react";
 // import CropperModal from "@/components/CropperModal";
 // import PreviewSheet from "@/components/PreviewSheet";
+// import LanguageToggle from "@/components/LanguageToggle";
 // import {
 //   SIZE_PRESETS,
 //   DEFAULT_MARGIN_MM,
@@ -14,8 +15,13 @@
 // import { calculateGridLayout } from "@/lib/layout";
 // import { generatePrintSheetPdf } from "@/lib/generatePdf";
 // import { generatePrintSheetImage } from "@/lib/generateImage";
+// import { useLanguage } from "@/context/LanguageContext";
+// import { useTranslations, sizePresetLabels } from "@/lib/translations";
 
 // export default function Home() {
+//   const { language } = useLanguage();
+//   const t = useTranslations(language);
+
 //   const [rawImageSrc, setRawImageSrc] = useState<string | null>(null);
 //   const [isCropping, setIsCropping] = useState(false);
 
@@ -63,17 +69,17 @@
 //     if (!croppedImage) return null;
 //     const { minWidthPx, minHeightPx } = minPixelsForSize(itemWidthMm, itemHeightMm);
 //     if (croppedImage.widthPx < minWidthPx || croppedImage.heightPx < minHeightPx) {
-//       return `Cropped image is ${croppedImage.widthPx}×${croppedImage.heightPx}px, below the recommended ${minWidthPx}×${minHeightPx}px for a sharp 300 DPI print at this size.`;
+//       return t.resolutionWarning(croppedImage.widthPx, croppedImage.heightPx, minWidthPx, minHeightPx);
 //     }
 //     return null;
-//   }, [croppedImage, itemWidthMm, itemHeightMm]);
+//   }, [croppedImage, itemWidthMm, itemHeightMm, t]);
 
 //   function handleFileChange(e: React.ChangeEvent<HTMLInputElement>) {
 //     const file = e.target.files?.[0];
 //     if (!file) return;
 
 //     if (!file.type.startsWith("image/") || file.type === "image/heic" || file.type === "image/heif") {
-//       alert("Please upload a JPEG or PNG image. HEIC/HEIF files aren't supported in-browser — please convert to JPEG first.");
+//       alert(t.invalidFileAlert);
 //       return;
 //     }
 
@@ -129,18 +135,19 @@
 
 //   return (
 //     <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 p-4 sm:p-10">
-//       <header>
-//         <h1 className="text-2xl font-semibold">Photo Print Sheet</h1>
-//         <p className="mt-1 text-sm text-neutral-600">
-//           Upload a photo, pick a size, choose how many copies, and download an A4-ready PDF — no Word, no manual alignment.
-//         </p>
-//       </header>
+//       <div className="flex items-start justify-between gap-4">
+//         <header>
+//           <h1 className="text-2xl font-semibold">{t.appTitle}</h1>
+//           <p className="mt-1 text-sm text-neutral-600">{t.appSubtitle}</p>
+//         </header>
+//         <LanguageToggle />
+//       </div>
 
 //       <div className="grid gap-8 sm:grid-cols-2">
 //         {/* Left column: controls */}
 //         <div className="flex flex-col gap-6">
 //           <section>
-//             <h2 className="mb-2 font-medium">1. Upload a photo</h2>
+//             <h2 className="mb-2 font-medium">{t.step1Title}</h2>
 //             <input
 //               ref={fileInputRef}
 //               type="file"
@@ -153,13 +160,13 @@
 //                 onClick={() => setIsCropping(true)}
 //                 className="mt-2 text-sm text-blue-600 underline"
 //               >
-//                 Re-crop image
+//                 {t.recropImage}
 //               </button>
 //             )}
 //           </section>
 
 //           <section>
-//             <h2 className="mb-2 font-medium">2. Choose size</h2>
+//             <h2 className="mb-2 font-medium">{t.step2Title}</h2>
 //             <select
 //               value={sizeId}
 //               onChange={(e) => setSizeId(e.target.value)}
@@ -167,7 +174,7 @@
 //             >
 //               {SIZE_PRESETS.map((preset) => (
 //                 <option key={preset.id} value={preset.id}>
-//                   {preset.label}
+//                   {sizePresetLabels[preset.id]?.[language] ?? preset.label}
 //                 </option>
 //               ))}
 //             </select>
@@ -175,7 +182,7 @@
 //             {sizeId === "custom" && (
 //               <div className="mt-2 flex gap-3">
 //                 <label className="flex flex-1 flex-col text-xs text-neutral-600">
-//                   Width (mm)
+//                   {t.widthMm}
 //                   <input
 //                     type="number"
 //                     inputMode="decimal"
@@ -186,7 +193,7 @@
 //                   />
 //                 </label>
 //                 <label className="flex flex-1 flex-col text-xs text-neutral-600">
-//                   Height (mm)
+//                   {t.heightMm}
 //                   <input
 //                     type="number"
 //                     inputMode="decimal"
@@ -201,7 +208,7 @@
 //           </section>
 
 //           <section>
-//             <h2 className="mb-2 font-medium">3. Number of copies</h2>
+//             <h2 className="mb-2 font-medium">{t.step3Title}</h2>
 //             <input
 //               type="number"
 //               min={1}
@@ -211,16 +218,14 @@
 //               inputMode="numeric"
 //               className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
 //             />
-//             <p className="mt-1 text-xs text-neutral-500">
-//               Max that fits on one A4 sheet at this size/margin/gap: <strong>{maxCopies}</strong>
-//             </p>
+//             <p className="mt-1 text-xs text-neutral-500">{t.maxCopiesText(maxCopies)}</p>
 //           </section>
 
 //           <section>
-//             <h2 className="mb-2 font-medium">4. Layout options</h2>
+//             <h2 className="mb-2 font-medium">{t.step4Title}</h2>
 //             <div className="flex gap-3">
 //               <label className="flex flex-1 flex-col text-xs text-neutral-600">
-//                 Page margin (mm)
+//                 {t.pageMarginMm}
 //                 <input
 //                   type="number"
 //                   inputMode="decimal"
@@ -231,7 +236,7 @@
 //                 />
 //               </label>
 //               <label className="flex flex-1 flex-col text-xs text-neutral-600">
-//                 Gap between photos (mm)
+//                 {t.gapMm}
 //                 <input
 //                   type="number"
 //                   inputMode="decimal"
@@ -249,7 +254,7 @@
 //                 onChange={(e) => setShowCutGuides(e.target.checked)}
 //                 className="h-5 w-5"
 //               />
-//               Show cutting guide lines
+//               {t.showCutGuides}
 //             </label>
 //           </section>
 
@@ -265,27 +270,27 @@
 //               disabled={!croppedImage || isGenerating}
 //               className="w-full rounded-md bg-green-600 px-4 py-3 text-base font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50"
 //             >
-//               {isGenerating ? "Generating…" : "Download PDF"}
+//               {isGenerating ? t.generating : t.downloadPdf}
 //             </button>
 //             <button
 //               onClick={() => handleDownload("jpeg")}
 //               disabled={!croppedImage || isGenerating}
 //               className="w-full rounded-md bg-blue-600 px-4 py-3 text-base font-medium text-white hover:bg-blue-700 active:bg-blue-700 disabled:opacity-50"
 //             >
-//               {isGenerating ? "Generating…" : "Download JPEG"}
+//               {isGenerating ? t.generating : t.downloadJpeg}
 //             </button>
 //           </div>
+//           <p className="text-xs text-neutral-500">{t.formatCaption}</p>
 //           <p className="text-xs text-neutral-500">
-//             PDF is best for accurate print scaling. JPEG is handy for sharing or printing via a phone gallery/photo app.
-//           </p>
-//           <p className="text-xs text-neutral-500">
-//             When printing the PDF, set your printer to <strong>100% scale / Actual size</strong> — not &quot;Fit to page&quot; — or the physical dimensions won&apos;t be accurate.
+//             {t.printReminderPrefix}
+//             <strong>{t.printReminderBold}</strong>
+//             {t.printReminderSuffix}
 //           </p>
 //         </div>
 
 //         {/* Right column: preview */}
 //         <div className="flex flex-col items-center gap-2">
-//           <h2 className="self-start font-medium">Live preview (A4)</h2>
+//           <h2 className="self-start font-medium">{t.livePreviewTitle}</h2>
 //           <PreviewSheet
 //             imageDataUrl={croppedImage?.dataUrl ?? null}
 //             itemWidthMm={itemWidthMm}
@@ -295,9 +300,7 @@
 //             copies={effectiveCopies}
 //             showCutGuides={showCutGuides}
 //           />
-//           {!croppedImage && (
-//             <p className="text-sm text-neutral-500">Upload and crop a photo to see the preview.</p>
-//           )}
+//           {!croppedImage && <p className="text-sm text-neutral-500">{t.previewPlaceholder}</p>}
 //         </div>
 //       </div>
 
@@ -321,6 +324,7 @@ import { useMemo, useRef, useState } from "react";
 import CropperModal from "@/components/CropperModal";
 import PreviewSheet from "@/components/PreviewSheet";
 import LanguageToggle from "@/components/LanguageToggle";
+import BackgroundColorPicker from "@/components/BackgroundColorPicker";
 import {
   SIZE_PRESETS,
   DEFAULT_MARGIN_MM,
@@ -348,6 +352,15 @@ export default function Home() {
     heightPx: number;
   } | null>(null);
 
+  // Kept separate from croppedImage: this is always the untouched crop, so
+  // switching background colors repeatedly re-segments the ORIGINAL photo
+  // each time rather than compounding onto an already-recolored version.
+  const [originalCroppedImage, setOriginalCroppedImage] = useState<{
+    dataUrl: string;
+    widthPx: number;
+    heightPx: number;
+  } | null>(null);
+
   const [sizeId, setSizeId] = useState(SIZE_PRESETS[0].id);
   const [customWidthMm, setCustomWidthMm] = useState(40);
   const [customHeightMm, setCustomHeightMm] = useState(50);
@@ -356,6 +369,7 @@ export default function Home() {
   const [gapMm, setGapMm] = useState(DEFAULT_GAP_MM);
   const [copies, setCopies] = useState(1);
   const [showCutGuides, setShowCutGuides] = useState(true);
+  const [trimToContent, setTrimToContent] = useState(true);
   const [isGenerating, setIsGenerating] = useState(false);
 
   const fileInputRef = useRef<HTMLInputElement>(null);
@@ -431,6 +445,7 @@ export default function Home() {
           gapMm,
           copies: effectiveCopies,
           showCutGuides,
+          trimToContent,
         });
         triggerBrowserDownload(blob, "print-sheet.pdf");
       } else {
@@ -442,6 +457,7 @@ export default function Home() {
           gapMm,
           copies: effectiveCopies,
           showCutGuides,
+          trimToContent,
         });
         triggerBrowserDownload(blob, "print-sheet.jpg");
       }
@@ -481,6 +497,16 @@ export default function Home() {
               </button>
             )}
           </section>
+
+          {croppedImage && originalCroppedImage && (
+            <BackgroundColorPicker
+              originalImageDataUrl={originalCroppedImage.dataUrl}
+              onResult={(dataUrl) =>
+                setCroppedImage((prev) => (prev ? { ...prev, dataUrl } : prev))
+              }
+              onReset={() => setCroppedImage(originalCroppedImage)}
+            />
+          )}
 
           <section>
             <h2 className="mb-2 font-medium">{t.step2Title}</h2>
@@ -573,6 +599,18 @@ export default function Home() {
               />
               {t.showCutGuides}
             </label>
+            {/* <label className="mt-2 flex items-center gap-2 py-1 text-sm">
+              <input
+                type="checkbox"
+                checked={trimToContent}
+                onChange={(e) => setTrimToContent(e.target.checked)}
+                className="h-5 w-5"
+              />
+              {t.trimToggleLabel}
+            </label> */}
+            {trimToContent && (
+              <p className="mt-1 text-xs text-neutral-500">{t.trimHint}</p>
+            )}
           </section>
 
           {resolutionWarning && (
@@ -616,6 +654,7 @@ export default function Home() {
             gapMm={gapMm}
             copies={effectiveCopies}
             showCutGuides={showCutGuides}
+            trimToContent={trimToContent}
           />
           {!croppedImage && <p className="text-sm text-neutral-500">{t.previewPlaceholder}</p>}
         </div>
@@ -628,6 +667,7 @@ export default function Home() {
           onCancel={() => setIsCropping(false)}
           onConfirm={(result) => {
             setCroppedImage(result);
+            setOriginalCroppedImage(result);
             setIsCropping(false);
           }}
         />
