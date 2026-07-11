@@ -42,7 +42,7 @@ export default function Home() {
 
   const [marginMm, setMarginMm] = useState(DEFAULT_MARGIN_MM);
   const [gapMm, setGapMm] = useState(DEFAULT_GAP_MM);
-  const [copies, setCopies] = useState(1);
+  const [copies, setCopies] = useState(30);
   const [showCutGuides, setShowCutGuides] = useState(true);
   const [trimToContent, setTrimToContent] = useState(false);
   const [isGenerating, setIsGenerating] = useState(false);
