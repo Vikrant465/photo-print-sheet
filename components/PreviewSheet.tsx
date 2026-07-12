@@ -76,7 +76,7 @@ export default function PreviewSheet({
             alt=""
             className={
               showCutGuides
-                ? "absolute outline-1 outline-dashed outline-neutral-400"
+                ? "absolute outline-1 outline-black"
                 : "absolute"
             }
             style={{

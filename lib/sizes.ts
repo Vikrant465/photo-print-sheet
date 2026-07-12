@@ -25,8 +25,8 @@ export const SIZE_PRESETS: SizePreset[] = [
   { id: "custom", label: "Custom size", widthMm: 0, heightMm: 0 },
 ];
 
-export const DEFAULT_MARGIN_MM = 5; // outer page margin
-export const DEFAULT_GAP_MM = 7; // gap between adjacent photos
+export const DEFAULT_MARGIN_MM = 8; // outer page margin
+export const DEFAULT_GAP_MM = 8; // gap between adjacent photos
 
 // PAGE size presets — the physical paper you'll print on. Deliberately a
 // separate concept from SIZE_PRESETS (the photo/item size): choosing a
