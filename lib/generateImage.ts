@@ -95,9 +95,9 @@ export async function generatePrintSheetImage(params: {
 
     if (showCutGuides) {
       ctx.save();
-      ctx.strokeStyle = "#b3b3b3";
+      ctx.strokeStyle = "#000000";
       ctx.lineWidth = Math.max(1, PX_PER_MM * 0.1);
-      ctx.setLineDash([PX_PER_MM, PX_PER_MM]);
+      
       ctx.strokeRect(x, y, itemWidthPx, itemHeightPx);
       ctx.restore();
     }
