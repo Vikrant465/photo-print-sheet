@@ -152,217 +152,218 @@ export default function Home() {
   }
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-8 p-4 sm:p-10">
-      <div className="flex items-start justify-between gap-4">
-        <header>
-          <h1 className="text-2xl font-semibold">{t.appTitle}</h1>
-          <p className="mt-1 text-sm text-neutral-600">{t.appSubtitle}</p>
-        </header>
-        <LanguageToggle />
-      </div>
+  <main className="mx-auto flex min-h-screen max-w-5xl flex-col gap-6 p-4 sm:gap-8 sm:p-10">
+    <div className="flex flex-wrap items-start justify-between gap-3">
+      <header>
+        <h1 className="text-xl font-semibold sm:text-2xl">{t.appTitle}</h1>
+        <p className="mt-1 text-sm text-neutral-600">{t.appSubtitle}</p>
+      </header>
+      <LanguageToggle />
+    </div>
 
-      <div className="grid gap-8 sm:grid-cols-2">
-        {/* Left column: controls */}
-        <div className="flex flex-col gap-6">
-          <section>
-            <h2 className="mb-2 font-medium">{t.step1Title}</h2>
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept="image/jpeg,image/png"
-              onChange={handleFileChange}
-              className="block w-full text-base file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white active:file:bg-blue-700 sm:text-sm sm:file:py-2"
-            />
-            {croppedImage && (
-              <button
-                onClick={() => setIsCropping(true)}
-                className="mt-2 text-sm text-blue-600 underline"
-              >
-                {t.recropImage}
-              </button>
-            )}
-          </section>
-
-          <section>
-            <h2 className="mb-2 font-medium">{t.step2Title}</h2>
-            <select
-              value={sizeId}
-              onChange={(e) => setSizeId(e.target.value)}
-              className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
+    <div className="grid gap-6 sm:grid-cols-2 sm:gap-8">
+      {/* Left column: controls */}
+      <div className="flex flex-col gap-6">
+        <section>
+          <h2 className="mb-2 font-medium">{t.step1Title}</h2>
+          <input
+            ref={fileInputRef}
+            type="file"
+            accept="image/jpeg,image/png"
+            onChange={handleFileChange}
+            className="block w-full text-base file:mr-4 file:rounded-md file:border-0 file:bg-blue-600 file:px-4 file:py-3 file:text-sm file:font-medium file:text-white active:file:bg-blue-700 sm:text-sm sm:file:py-2"
+          />
+          {croppedImage && (
+            <button
+              onClick={() => setIsCropping(true)}
+              className="mt-2 text-sm text-blue-600 underline"
             >
-              {SIZE_PRESETS.map((preset) => (
-                <option key={preset.id} value={preset.id}>
-                  {sizePresetLabels[preset.id]?.[language] ?? preset.label}
-                </option>
-              ))}
-            </select>
+              {t.recropImage}
+            </button>
+          )}
+        </section>
 
-            {sizeId === "custom" && (
-              <div className="mt-2 flex gap-3">
-                <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                  {t.widthMm}
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    value={customWidthMm}
-                    onChange={(e) => setCustomWidthMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
-                  />
-                </label>
-                <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                  {t.heightMm}
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    value={customHeightMm}
-                    onChange={(e) => setCustomHeightMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
-                  />
-                </label>
-              </div>
-            )}
-          </section>
+        <section>
+          <h2 className="mb-2 font-medium">{t.step2Title}</h2>
+          <select
+            value={sizeId}
+            onChange={(e) => setSizeId(e.target.value)}
+            className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
+          >
+            {SIZE_PRESETS.map((preset) => (
+              <option key={preset.id} value={preset.id}>
+                {sizePresetLabels[preset.id]?.[language] ?? preset.label}
+              </option>
+            ))}
+          </select>
 
-          <section>
-            <h2 className="mb-2 font-medium">{t.pageSizeStepTitle}</h2>
-            <select
-              value={pageSizeId}
-              onChange={(e) => setPageSizeId(e.target.value)}
-              className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
-            >
-              {PAGE_SIZE_PRESETS.map((preset) => (
-                <option key={preset.id} value={preset.id}>
-                  {pagePresetLabels[preset.id]?.[language] ?? preset.label}
-                </option>
-              ))}
-            </select>
-
-            {pageSizeId === "custom" && (
-              <div className="mt-2 flex gap-3">
-                <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                  {t.pageWidthMmLabel}
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    value={customPageWidthMm}
-                    onChange={(e) => setCustomPageWidthMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
-                  />
-                </label>
-                <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                  {t.pageHeightMmLabel}
-                  <input
-                    type="number"
-                    inputMode="decimal"
-                    min={1}
-                    value={customPageHeightMm}
-                    onChange={(e) => setCustomPageHeightMm(Number(e.target.value))}
-                    className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
-                  />
-                </label>
-              </div>
-            )}
-          </section>
-
-          <section>
-            <h2 className="mb-2 font-medium">{t.step3Title}</h2>
-            <input
-              type="number"
-              min={1}
-              max={Math.max(maxCopies, 1)}
-              value={effectiveCopies}
-              onChange={(e) => setCopies(Number(e.target.value))}
-              inputMode="numeric"
-              className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
-            />
-            <p className="mt-1 text-xs text-neutral-500">{t.maxCopiesText(maxCopies)}</p>
-          </section>
-
-          <section>
-            <h2 className="mb-2 font-medium">{t.step4Title}</h2>
-            <div className="flex gap-3">
+          {sizeId === "custom" && (
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
               <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                {t.pageMarginMm}
+                {t.widthMm}
                 <input
                   type="number"
                   inputMode="decimal"
-                  min={0}
-                  value={marginMm}
-                  onChange={(e) => setMarginMm(Number(e.target.value))}
-                  className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
+                  min={1}
+                  value={customWidthMm}
+                  onChange={(e) => setCustomWidthMm(Number(e.target.value))}
+                  className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
                 />
               </label>
               <label className="flex flex-1 flex-col text-xs text-neutral-600">
-                {t.gapMm}
+                {t.heightMm}
                 <input
                   type="number"
                   inputMode="decimal"
-                  min={0}
-                  value={gapMm}
-                  onChange={(e) => setGapMm(Number(e.target.value))}
-                  className="rounded-md border border-neutral-300 px-2 py-2 text-base sm:text-sm"
+                  min={1}
+                  value={customHeightMm}
+                  onChange={(e) => setCustomHeightMm(Number(e.target.value))}
+                  className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
                 />
               </label>
             </div>
-            <label className="mt-3 flex items-center gap-2 py-1 text-sm">
-              <input
-                type="checkbox"
-                checked={showCutGuides}
-                onChange={(e) => setShowCutGuides(e.target.checked)}
-                className="h-5 w-5"
-              />
-              {t.showCutGuides}
-            </label>
-            <label className="mt-2 flex items-center gap-2 py-1 text-sm">
-              <input
-                type="checkbox"
-                checked={trimToContent}
-                onChange={(e) => setTrimToContent(e.target.checked)}
-                className="h-5 w-5"
-              />
-              {t.trimToggleLabel}
-            </label>
-            {trimToContent && (
-              <p className="mt-1 text-xs text-neutral-500">{t.trimHint}</p>
-            )}
-          </section>
-
-          {resolutionWarning && (
-            <p className="rounded-md bg-amber-50 p-3 text-xs text-amber-800">
-              ⚠ {resolutionWarning}
-            </p>
           )}
+        </section>
 
-          <div className="grid grid-cols-2 gap-3">
-            <button
-              onClick={() => handleDownload("pdf")}
-              disabled={!croppedImage || isGenerating}
-              className="w-full rounded-md bg-green-600 px-4 py-3 text-base font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50"
-            >
-              {isGenerating ? t.generating : t.downloadPdf}
-            </button>
-            <button
-              onClick={() => handleDownload("jpeg")}
-              disabled={!croppedImage || isGenerating}
-              className="w-full rounded-md bg-blue-600 px-4 py-3 text-base font-medium text-white hover:bg-blue-700 active:bg-blue-700 disabled:opacity-50"
-            >
-              {isGenerating ? t.generating : t.downloadJpeg}
-            </button>
+        <section>
+          <h2 className="mb-2 font-medium">{t.pageSizeStepTitle}</h2>
+          <select
+            value={pageSizeId}
+            onChange={(e) => setPageSizeId(e.target.value)}
+            className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
+          >
+            {PAGE_SIZE_PRESETS.map((preset) => (
+              <option key={preset.id} value={preset.id}>
+                {pagePresetLabels[preset.id]?.[language] ?? preset.label}
+              </option>
+            ))}
+          </select>
+
+          {pageSizeId === "custom" && (
+            <div className="mt-2 flex flex-col gap-3 sm:flex-row">
+              <label className="flex flex-1 flex-col text-xs text-neutral-600">
+                {t.pageWidthMmLabel}
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={1}
+                  value={customPageWidthMm}
+                  onChange={(e) => setCustomPageWidthMm(Number(e.target.value))}
+                  className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
+                />
+              </label>
+              <label className="flex flex-1 flex-col text-xs text-neutral-600">
+                {t.pageHeightMmLabel}
+                <input
+                  type="number"
+                  inputMode="decimal"
+                  min={1}
+                  value={customPageHeightMm}
+                  onChange={(e) => setCustomPageHeightMm(Number(e.target.value))}
+                  className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
+                />
+              </label>
+            </div>
+          )}
+        </section>
+
+        <section>
+          <h2 className="mb-2 font-medium">{t.step3Title}</h2>
+          <input
+            type="number"
+            min={1}
+            max={Math.max(maxCopies, 1)}
+            value={effectiveCopies}
+            onChange={(e) => setCopies(Number(e.target.value))}
+            inputMode="numeric"
+            className="w-full rounded-md border border-neutral-300 px-3 py-2.5 text-base sm:text-sm"
+          />
+          <p className="mt-1 text-xs text-neutral-500">{t.maxCopiesText(maxCopies)}</p>
+        </section>
+
+        <section>
+          <h2 className="mb-2 font-medium">{t.step4Title}</h2>
+          <div className="flex flex-col gap-3 sm:flex-row">
+            <label className="flex flex-1 flex-col text-xs text-neutral-600">
+              {t.pageMarginMm}
+              <input
+                type="number"
+                inputMode="decimal"
+                min={0}
+                value={marginMm}
+                onChange={(e) => setMarginMm(Number(e.target.value))}
+                className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
+              />
+            </label>
+            <label className="flex flex-1 flex-col text-xs text-neutral-600">
+              {t.gapMm}
+              <input
+                type="number"
+                inputMode="decimal"
+                min={0}
+                value={gapMm}
+                onChange={(e) => setGapMm(Number(e.target.value))}
+                className="rounded-md border border-neutral-300 px-2 py-2.5 text-base sm:py-2 sm:text-sm"
+              />
+            </label>
           </div>
-          <p className="text-xs text-neutral-500">{t.formatCaption}</p>
-          <p className="text-xs text-neutral-500">
-            {t.printReminderPrefix}
-            <strong>{t.printReminderBold}</strong>
-            {t.printReminderSuffix}
-          </p>
-        </div>
+          <label className="mt-3 flex items-center gap-2 py-1 text-sm">
+            <input
+              type="checkbox"
+              checked={showCutGuides}
+              onChange={(e) => setShowCutGuides(e.target.checked)}
+              className="h-5 w-5 shrink-0"
+            />
+            {t.showCutGuides}
+          </label>
+          <label className="mt-2 flex items-center gap-2 py-1 text-sm">
+            <input
+              type="checkbox"
+              checked={trimToContent}
+              onChange={(e) => setTrimToContent(e.target.checked)}
+              className="h-5 w-5 shrink-0"
+            />
+            {t.trimToggleLabel}
+          </label>
+          {trimToContent && (
+            <p className="mt-1 text-xs text-neutral-500">{t.trimHint}</p>
+          )}
+        </section>
 
-        {/* Right column: preview */}
-        <div className="flex flex-col items-center gap-2">
-          <h2 className="self-start font-medium">{t.livePreviewTitle}</h2>
+        {resolutionWarning && (
+          <p className="rounded-md bg-amber-50 p-3 text-xs text-amber-800">
+            ⚠ {resolutionWarning}
+          </p>
+        )}
+
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            onClick={() => handleDownload("pdf")}
+            disabled={!croppedImage || isGenerating}
+            className="w-full rounded-md bg-green-600 px-3 py-3 text-sm font-medium text-white hover:bg-green-700 active:bg-green-700 disabled:opacity-50 sm:px-4 sm:text-base"
+          >
+            {isGenerating ? t.generating : t.downloadPdf}
+          </button>
+          <button
+            onClick={() => handleDownload("jpeg")}
+            disabled={!croppedImage || isGenerating}
+            className="w-full rounded-md bg-blue-600 px-3 py-3 text-sm font-medium text-white hover:bg-blue-700 active:bg-blue-700 disabled:opacity-50 sm:px-4 sm:text-base"
+          >
+            {isGenerating ? t.generating : t.downloadJpeg}
+          </button>
+        </div>
+        <p className="text-xs text-neutral-500">{t.formatCaption}</p>
+        <p className="text-xs text-neutral-500">
+          {t.printReminderPrefix}
+          <strong>{t.printReminderBold}</strong>
+          {t.printReminderSuffix}
+        </p>
+      </div>
+
+      {/* Right column: preview */}
+      <div className="flex flex-col items-center gap-2">
+        <h2 className="self-start font-medium">{t.livePreviewTitle}</h2>
+        <div className="w-full overflow-x-auto rounded-md">
           <PreviewSheet
             imageDataUrl={croppedImage?.dataUrl ?? null}
             itemWidthMm={itemWidthMm}
@@ -375,21 +376,22 @@ export default function Home() {
             showCutGuides={showCutGuides}
             trimToContent={trimToContent}
           />
-          {!croppedImage && <p className="text-sm text-neutral-500">{t.previewPlaceholder}</p>}
         </div>
+        {!croppedImage && <p className="text-sm text-neutral-500">{t.previewPlaceholder}</p>}
       </div>
+    </div>
 
-      {isCropping && rawImageSrc && (
-        <CropperModal
-          imageSrc={rawImageSrc}
-          aspectRatio={aspectRatio}
-          onCancel={() => setIsCropping(false)}
-          onConfirm={(result) => {
-            setCroppedImage(result);
-            setIsCropping(false);
-          }}
-        />
-      )}
-    </main>
-  );
+    {isCropping && rawImageSrc && (
+      <CropperModal
+        imageSrc={rawImageSrc}
+        aspectRatio={aspectRatio}
+        onCancel={() => setIsCropping(false)}
+        onConfirm={(result) => {
+          setCroppedImage(result);
+          setIsCropping(false);
+        }}
+      />
+    )}
+  </main>
+);
 }
